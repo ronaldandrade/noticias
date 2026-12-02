@@ -1,3 +1,6 @@
+import urllib.request
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split, cross_validate
@@ -7,10 +10,17 @@ from sklearn.svm import SVC
 from sklearn.metrics import accuracy_score, precision_score, recall_score
 
 # 1. Carregamento dos Dados
-try:
-    df = pd.read_csv('../noticias.csv')
-except FileNotFoundError:
-    df = pd.read_csv('noticias.csv') # Fallback para diretório local
+# Mesmo dataset do Capítulo 7 do livro. Fica em data/raw/ (ignorado pelo git) e é
+# baixado na primeira execução, independente do diretório de onde o script é chamado.
+URL_CSV = "https://raw.githubusercontent.com/ronaldandrade/ebook/refs/heads/master/noticias.csv"
+CAMINHO_CSV = Path(__file__).resolve().parent.parent / "data" / "raw" / "noticias.csv"
+
+if not CAMINHO_CSV.exists():
+    print(f"Baixando {URL_CSV} ...")
+    CAMINHO_CSV.parent.mkdir(parents=True, exist_ok=True)
+    urllib.request.urlretrieve(URL_CSV, CAMINHO_CSV)
+
+df = pd.read_csv(CAMINHO_CSV)
 
 titulos = df['titulo'].tolist()
 amostra_titulos = titulos[:200]
