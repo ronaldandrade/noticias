@@ -71,7 +71,7 @@ noticias/
 │   ├── scraper.py                      # Coleta paralela (RSS e HTML) com deduplicação por URL
 │   ├── cli.py                          # Grupo de comandos `flask pipeline`
 │   ├── decorators.py                   # Autenticação via cabeçalho X-Cron-Secret
-│   ├── classifier.py                   # Baseline inicial TF-IDF + SVM linear (modo interativo)
+│   ├── classifier.py                   # Baseline TF-IDF + SVM linear do livro (script avulso, fora do deploy)
 │   ├── api/
 │   │   └── routes.py                   # API REST pública (/api/v1/health e /api/v1/noticias)
 │   ├── services/
@@ -155,7 +155,7 @@ As regras completas de rotulação e as limitações do conjunto estão document
 O projeto compara abordagens sob o mesmo conjunto de teste temporal, priorizando **F1 macro** por conta do desbalanceamento entre classes:
 
 - **Baseline lexical (em produção)**: `VADER + léxico financeiro` em `app/services/sentimento_service.py`, executado sem treino durante a coleta.
-- **Baseline supervisionado inicial (`app/classifier.py`)**: pipeline `Scikit-Learn` com `TfidfVectorizer` e `SVC(kernel='linear', class_weight='balanced')`, evitando vazamento de dados na validação cruzada (5-fold) sobre as 200 amostras binárias iniciais (`data/raw/noticias.csv`, o mesmo dataset do Capítulo 7 do livro, baixado automaticamente na primeira execução com `python app/classifier.py`):
+- **Baseline supervisionado inicial (`app/classifier.py`)**: pipeline `Scikit-Learn` com `TfidfVectorizer` e `SVC(kernel='linear', class_weight='balanced')`, evitando vazamento de dados na validação cruzada (5-fold) sobre as 200 amostras binárias iniciais (`data/raw/noticias.csv`, o mesmo dataset do Capítulo 7 do livro, baixado automaticamente na primeira execução com `python app/classifier.py`). Esse script não faz parte do deploy: `pandas` e `scikit-learn` ficam fora do `requirements.txt` e vêm com `pip install -e .`:
   - **Baseline aleatório**: 50% de acurácia.
   - **Majority class baseline**: 54% (108 positivas vs. 92 negativas).
   - **Resultado obtido**: acurácia média de **0,61 (± 0,13)** em validação cruzada — superando o acaso em 11 pontos percentuais mesmo com títulos curtos (5–10 palavras), termos financeiros ambíguos e baixo volume de treino.
