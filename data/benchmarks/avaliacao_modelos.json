@@ -1,0 +1,1226 @@
+{
+  "protocolo": {
+    "bootstrap_resamples": 1000,
+    "confidence_level": 0.95,
+    "mcnemar_alpha": 0.05,
+    "zero_data_leakage": true
+  },
+  "cap7_binario": {
+    "n_rotuladas": 200,
+    "n_sem_rotulo": 645,
+    "models": {
+      "TF-IDF + LinearSVC (Cap. 7)": {
+        "cap7_split": {
+          "n": 40,
+          "accuracy": 0.6,
+          "accuracy_ci95": [
+            0.45,
+            0.75
+          ],
+          "f1_macro": 0.596,
+          "f1_macro_ci95": [
+            0.4372,
+            0.7485
+          ],
+          "f1_positivo": 0.6364,
+          "f1_negativo": 0.5556,
+          "precision_positivo": 0.5833,
+          "recall_positivo": 0.7,
+          "precision_negativo": 0.625,
+          "recall_negativo": 0.5,
+          "tn": 10,
+          "fp": 10,
+          "fn": 6,
+          "tp": 14,
+          "roc_auc": 0.635
+        },
+        "temporal_split": {
+          "n": 40,
+          "accuracy": 0.625,
+          "accuracy_ci95": [
+            0.475,
+            0.775
+          ],
+          "f1_macro": 0.605,
+          "f1_macro_ci95": [
+            0.4373,
+            0.7484
+          ],
+          "f1_positivo": 0.6939,
+          "f1_negativo": 0.5161,
+          "precision_positivo": 0.7083,
+          "recall_positivo": 0.68,
+          "precision_negativo": 0.5,
+          "recall_negativo": 0.5333,
+          "tn": 8,
+          "fp": 7,
+          "fn": 8,
+          "tp": 17,
+          "roc_auc": 0.6507
+        },
+        "oof_cv5_all200": {
+          "n": 200,
+          "accuracy": 0.645,
+          "accuracy_ci95": [
+            0.575,
+            0.705
+          ],
+          "f1_macro": 0.6439,
+          "f1_macro_ci95": [
+            0.5749,
+            0.7034
+          ],
+          "f1_positivo": 0.6635,
+          "f1_negativo": 0.6243,
+          "precision_positivo": 0.6796,
+          "recall_positivo": 0.6481,
+          "precision_negativo": 0.6082,
+          "recall_negativo": 0.6413,
+          "tn": 59,
+          "fp": 33,
+          "fn": 38,
+          "tp": 70,
+          "roc_auc": 0.6931
+        },
+        "total_eval_seconds": 0.25
+      },
+      "TF-IDF + Regressão Logística": {
+        "cap7_split": {
+          "n": 40,
+          "accuracy": 0.65,
+          "accuracy_ci95": [
+            0.5,
+            0.8
+          ],
+          "f1_macro": 0.6491,
+          "f1_macro_ci95": [
+            0.4949,
+            0.7954
+          ],
+          "f1_positivo": 0.6667,
+          "f1_negativo": 0.6316,
+          "precision_positivo": 0.6364,
+          "recall_positivo": 0.7,
+          "precision_negativo": 0.6667,
+          "recall_negativo": 0.6,
+          "tn": 12,
+          "fp": 8,
+          "fn": 6,
+          "tp": 14,
+          "roc_auc": 0.61
+        },
+        "temporal_split": {
+          "n": 40,
+          "accuracy": 0.6,
+          "accuracy_ci95": [
+            0.45,
+            0.75
+          ],
+          "f1_macro": 0.5733,
+          "f1_macro_ci95": [
+            0.4068,
+            0.7164
+          ],
+          "f1_positivo": 0.68,
+          "f1_negativo": 0.4667,
+          "precision_positivo": 0.68,
+          "recall_positivo": 0.68,
+          "precision_negativo": 0.4667,
+          "recall_negativo": 0.4667,
+          "tn": 7,
+          "fp": 8,
+          "fn": 8,
+          "tp": 17,
+          "roc_auc": 0.64
+        },
+        "oof_cv5_all200": {
+          "n": 200,
+          "accuracy": 0.645,
+          "accuracy_ci95": [
+            0.575,
+            0.705
+          ],
+          "f1_macro": 0.6435,
+          "f1_macro_ci95": [
+            0.5737,
+            0.7046
+          ],
+          "f1_positivo": 0.6667,
+          "f1_negativo": 0.6203,
+          "precision_positivo": 0.6762,
+          "recall_positivo": 0.6574,
+          "precision_negativo": 0.6105,
+          "recall_negativo": 0.6304,
+          "tn": 58,
+          "fp": 34,
+          "fn": 37,
+          "tp": 71,
+          "roc_auc": 0.6802
+        },
+        "total_eval_seconds": 2.87
+      },
+      "DoZero-1.5M + LogRegCV": {
+        "cap7_split": {
+          "n": 40,
+          "accuracy": 0.6,
+          "accuracy_ci95": [
+            0.45,
+            0.75
+          ],
+          "f1_macro": 0.596,
+          "f1_macro_ci95": [
+            0.4373,
+            0.7475
+          ],
+          "f1_positivo": 0.6364,
+          "f1_negativo": 0.5556,
+          "precision_positivo": 0.5833,
+          "recall_positivo": 0.7,
+          "precision_negativo": 0.625,
+          "recall_negativo": 0.5,
+          "tn": 10,
+          "fp": 10,
+          "fn": 6,
+          "tp": 14,
+          "roc_auc": 0.6075
+        },
+        "temporal_split": {
+          "n": 40,
+          "accuracy": 0.625,
+          "accuracy_ci95": [
+            0.475,
+            0.775
+          ],
+          "f1_macro": 0.619,
+          "f1_macro_ci95": [
+            0.4667,
+            0.763
+          ],
+          "f1_positivo": 0.6667,
+          "f1_negativo": 0.5714,
+          "precision_positivo": 0.75,
+          "recall_positivo": 0.6,
+          "precision_negativo": 0.5,
+          "recall_negativo": 0.6667,
+          "tn": 10,
+          "fp": 5,
+          "fn": 10,
+          "tp": 15,
+          "roc_auc": 0.6373
+        },
+        "oof_cv5_all200": {
+          "n": 200,
+          "accuracy": 0.625,
+          "accuracy_ci95": [
+            0.56,
+            0.695
+          ],
+          "f1_macro": 0.6229,
+          "f1_macro_ci95": [
+            0.555,
+            0.69
+          ],
+          "f1_positivo": 0.6512,
+          "f1_negativo": 0.5946,
+          "precision_positivo": 0.6542,
+          "recall_positivo": 0.6481,
+          "precision_negativo": 0.5914,
+          "recall_negativo": 0.5978,
+          "tn": 55,
+          "fp": 37,
+          "fn": 38,
+          "tp": 70,
+          "roc_auc": 0.6611
+        },
+        "total_eval_seconds": 2.49
+      },
+      "DoZero-7.5M + LogRegCV": {
+        "cap7_split": {
+          "n": 40,
+          "accuracy": 0.55,
+          "accuracy_ci95": [
+            0.4,
+            0.7
+          ],
+          "f1_macro": 0.5455,
+          "f1_macro_ci95": [
+            0.3746,
+            0.697
+          ],
+          "f1_positivo": 0.5909,
+          "f1_negativo": 0.5,
+          "precision_positivo": 0.5417,
+          "recall_positivo": 0.65,
+          "precision_negativo": 0.5625,
+          "recall_negativo": 0.45,
+          "tn": 9,
+          "fp": 11,
+          "fn": 7,
+          "tp": 13,
+          "roc_auc": 0.6175
+        },
+        "temporal_split": {
+          "n": 40,
+          "accuracy": 0.625,
+          "accuracy_ci95": [
+            0.475,
+            0.775
+          ],
+          "f1_macro": 0.5943,
+          "f1_macro_ci95": [
+            0.432,
+            0.7484
+          ],
+          "f1_positivo": 0.7059,
+          "f1_negativo": 0.4828,
+          "precision_positivo": 0.6923,
+          "recall_positivo": 0.72,
+          "precision_negativo": 0.5,
+          "recall_negativo": 0.4667,
+          "tn": 7,
+          "fp": 8,
+          "fn": 7,
+          "tp": 18,
+          "roc_auc": 0.5787
+        },
+        "oof_cv5_all200": {
+          "n": 200,
+          "accuracy": 0.645,
+          "accuracy_ci95": [
+            0.58,
+            0.71
+          ],
+          "f1_macro": 0.6418,
+          "f1_macro_ci95": [
+            0.5794,
+            0.7077
+          ],
+          "f1_positivo": 0.6758,
+          "f1_negativo": 0.6077,
+          "precision_positivo": 0.6667,
+          "recall_positivo": 0.6852,
+          "precision_negativo": 0.618,
+          "recall_negativo": 0.5978,
+          "tn": 55,
+          "fp": 37,
+          "fn": 34,
+          "tp": 74,
+          "roc_auc": 0.6798
+        },
+        "total_eval_seconds": 2.53
+      },
+      "BERTimbau (fine-tuning)": {
+        "cap7_split": {
+          "n": 40,
+          "accuracy": 0.525,
+          "accuracy_ci95": [
+            0.375,
+            0.675
+          ],
+          "f1_macro": 0.5223,
+          "f1_macro_ci95": [
+            0.3715,
+            0.6732
+          ],
+          "f1_positivo": 0.5581,
+          "f1_negativo": 0.4865,
+          "precision_positivo": 0.5217,
+          "recall_positivo": 0.6,
+          "precision_negativo": 0.5294,
+          "recall_negativo": 0.45,
+          "tn": 9,
+          "fp": 11,
+          "fn": 8,
+          "tp": 12,
+          "roc_auc": 0.64
+        },
+        "temporal_split": {
+          "n": 40,
+          "accuracy": 0.575,
+          "accuracy_ci95": [
+            0.425,
+            0.725
+          ],
+          "f1_macro": 0.5616,
+          "f1_macro_ci95": [
+            0.413,
+            0.7103
+          ],
+          "f1_positivo": 0.6383,
+          "f1_negativo": 0.4848,
+          "precision_positivo": 0.6818,
+          "recall_positivo": 0.6,
+          "precision_negativo": 0.4444,
+          "recall_negativo": 0.5333,
+          "tn": 8,
+          "fp": 7,
+          "fn": 10,
+          "tp": 15,
+          "roc_auc": 0.688
+        },
+        "oof_cv5_all200": {
+          "n": 200,
+          "accuracy": 0.585,
+          "accuracy_ci95": [
+            0.525,
+            0.6451
+          ],
+          "f1_macro": 0.5837,
+          "f1_macro_ci95": [
+            0.5206,
+            0.6448
+          ],
+          "f1_positivo": 0.6066,
+          "f1_negativo": 0.5608,
+          "precision_positivo": 0.6214,
+          "recall_positivo": 0.5926,
+          "precision_negativo": 0.5464,
+          "recall_negativo": 0.5761,
+          "tn": 53,
+          "fp": 39,
+          "fn": 44,
+          "tp": 64,
+          "roc_auc": 0.6592
+        },
+        "total_eval_seconds": 416.03,
+        "config": {
+          "model_id": "neuralmind/bert-base-portuguese-cased",
+          "epochs": 4,
+          "batch_size": 16,
+          "lr": 3e-05,
+          "max_length": 48,
+          "freeze_bottom_layers": 6,
+          "device": "cpu"
+        }
+      }
+    },
+    "mcnemar": [
+      {
+        "modelo_a": "TF-IDF + Regressão Logística",
+        "modelo_b": "TF-IDF + LinearSVC (Cap. 7)",
+        "oof_200": {
+          "a_only_correct_b": 8,
+          "b_only_correct_c": 8,
+          "discordant": 16,
+          "p_value": 1.0,
+          "significant_at_0_05": false,
+          "method": "exact_binomial"
+        },
+        "temporal_40": {
+          "a_only_correct_b": 2,
+          "b_only_correct_c": 3,
+          "discordant": 5,
+          "p_value": 1.0,
+          "significant_at_0_05": false,
+          "method": "exact_binomial"
+        }
+      },
+      {
+        "modelo_a": "DoZero-7.5M + LogRegCV",
+        "modelo_b": "TF-IDF + Regressão Logística",
+        "oof_200": {
+          "a_only_correct_b": 27,
+          "b_only_correct_c": 27,
+          "discordant": 54,
+          "p_value": 0.8918,
+          "significant_at_0_05": false,
+          "method": "chi2_continuity_corrected"
+        },
+        "temporal_40": {
+          "a_only_correct_b": 6,
+          "b_only_correct_c": 5,
+          "discordant": 11,
+          "p_value": 1.0,
+          "significant_at_0_05": false,
+          "method": "exact_binomial"
+        }
+      },
+      {
+        "modelo_a": "BERTimbau (fine-tuning)",
+        "modelo_b": "TF-IDF + Regressão Logística",
+        "oof_200": {
+          "a_only_correct_b": 29,
+          "b_only_correct_c": 41,
+          "discordant": 70,
+          "p_value": 0.1886,
+          "significant_at_0_05": false,
+          "method": "chi2_continuity_corrected"
+        },
+        "temporal_40": {
+          "a_only_correct_b": 8,
+          "b_only_correct_c": 9,
+          "discordant": 17,
+          "p_value": 1.0,
+          "significant_at_0_05": false,
+          "method": "exact_binomial"
+        }
+      },
+      {
+        "modelo_a": "BERTimbau (fine-tuning)",
+        "modelo_b": "DoZero-7.5M + LogRegCV",
+        "oof_200": {
+          "a_only_correct_b": 25,
+          "b_only_correct_c": 37,
+          "discordant": 62,
+          "p_value": 0.1624,
+          "significant_at_0_05": false,
+          "method": "chi2_continuity_corrected"
+        },
+        "temporal_40": {
+          "a_only_correct_b": 4,
+          "b_only_correct_c": 6,
+          "discordant": 10,
+          "p_value": 0.7539,
+          "significant_at_0_05": false,
+          "method": "exact_binomial"
+        }
+      },
+      {
+        "modelo_a": "BERTimbau (fine-tuning)",
+        "modelo_b": "TF-IDF + LinearSVC (Cap. 7)",
+        "oof_200": {
+          "a_only_correct_b": 29,
+          "b_only_correct_c": 41,
+          "discordant": 70,
+          "p_value": 0.1886,
+          "significant_at_0_05": false,
+          "method": "chi2_continuity_corrected"
+        },
+        "temporal_40": {
+          "a_only_correct_b": 9,
+          "b_only_correct_c": 11,
+          "discordant": 20,
+          "p_value": 0.8238,
+          "significant_at_0_05": false,
+          "method": "exact_binomial"
+        }
+      }
+    ],
+    "cpu_speed": {
+      "DoZero-1.5M": {
+        "params": "1,5M",
+        "backend": "ONNX fp32",
+        "size_mb": 6.07,
+        "texts_encoded": 845,
+        "batch_seconds": 0.71,
+        "texts_per_sec_batch": 1187.0,
+        "single_query_ms": 1.81,
+        "speedup_vs_bertimbau_batch": 42.1
+      },
+      "DoZero-7.5M": {
+        "params": "7,5M",
+        "backend": "ONNX fp32",
+        "size_mb": 29.3,
+        "texts_encoded": 845,
+        "batch_seconds": 2.96,
+        "texts_per_sec_batch": 285.0,
+        "single_query_ms": 7.98,
+        "speedup_vs_bertimbau_batch": 10.1
+      },
+      "BERTimbau-base": {
+        "params": "110M",
+        "backend": "PyTorch fp32",
+        "texts_encoded": 645,
+        "batch_seconds": 22.884,
+        "texts_per_sec_batch": 28.19,
+        "single_query_ms": 44.49,
+        "speedup_vs_bertimbau_batch": 1.0
+      }
+    },
+    "headline_probes": [
+      {
+        "origem": "Cap. 7",
+        "esperado": "Positivo",
+        "titulo": "Dólar cai e inflação diminui",
+        "tfidf_logreg_pred": "Positivo",
+        "tfidf_logreg_prob": 0.555,
+        "dozero_7_5m_pred": "Positivo",
+        "dozero_7_5m_prob": 0.507,
+        "bertimbau_pred": "Negativo",
+        "bertimbau_prob": 0.403
+      },
+      {
+        "origem": "Cap. 7 (OOV)",
+        "esperado": "Negativo",
+        "titulo": "EUA tem maior número de deportações nos últimos anos",
+        "tfidf_logreg_pred": "Negativo",
+        "tfidf_logreg_prob": 0.485,
+        "dozero_7_5m_pred": "Negativo",
+        "dozero_7_5m_prob": 0.393,
+        "bertimbau_pred": "Negativo",
+        "bertimbau_prob": 0.385
+      },
+      {
+        "origem": "Site (contexto)",
+        "esperado": "Positivo",
+        "titulo": "Ibovespa interrompe quatro meses de queda",
+        "tfidf_logreg_pred": "Positivo",
+        "tfidf_logreg_prob": 0.514,
+        "dozero_7_5m_pred": "Negativo",
+        "dozero_7_5m_prob": 0.45,
+        "bertimbau_pred": "Negativo",
+        "bertimbau_prob": 0.321
+      },
+      {
+        "origem": "Site (contexto)",
+        "esperado": "Negativo",
+        "titulo": "Petróleo sobe após escalada de conflito",
+        "tfidf_logreg_pred": "Positivo",
+        "tfidf_logreg_prob": 0.51,
+        "dozero_7_5m_pred": "Negativo",
+        "dozero_7_5m_prob": 0.472,
+        "bertimbau_pred": "Negativo",
+        "bertimbau_prob": 0.358
+      },
+      {
+        "origem": "Site (hero)",
+        "esperado": "Negativo",
+        "titulo": "CVC desaba 15% após balanço do 1º trimestre",
+        "tfidf_logreg_pred": "Positivo",
+        "tfidf_logreg_prob": 0.527,
+        "dozero_7_5m_pred": "Positivo",
+        "dozero_7_5m_prob": 0.51,
+        "bertimbau_pred": "Negativo",
+        "bertimbau_prob": 0.354
+      },
+      {
+        "origem": "Site (exemplo)",
+        "esperado": "Positivo",
+        "titulo": "Lucro do Nubank cresce 41% no 1º tri",
+        "tfidf_logreg_pred": "Positivo",
+        "tfidf_logreg_prob": 0.531,
+        "dozero_7_5m_pred": "Positivo",
+        "dozero_7_5m_prob": 0.547,
+        "bertimbau_pred": "Negativo",
+        "bertimbau_prob": 0.464
+      },
+      {
+        "origem": "Site (exemplo)",
+        "esperado": "Negativo",
+        "titulo": "Casas Bahia pede recuperação judicial",
+        "tfidf_logreg_pred": "Negativo",
+        "tfidf_logreg_prob": 0.497,
+        "dozero_7_5m_pred": "Negativo",
+        "dozero_7_5m_prob": 0.47,
+        "bertimbau_pred": "Positivo",
+        "bertimbau_prob": 0.634
+      },
+      {
+        "origem": "Cap. 7 extra",
+        "esperado": "Negativo",
+        "titulo": "Banco Central eleva juros após disparada nos preços de alimentos",
+        "tfidf_logreg_pred": "Positivo",
+        "tfidf_logreg_prob": 0.51,
+        "dozero_7_5m_pred": "Positivo",
+        "dozero_7_5m_prob": 0.544,
+        "bertimbau_pred": "Negativo",
+        "bertimbau_prob": 0.366
+      }
+    ],
+    "unlabeled_645_agreement": {
+      "total": 645,
+      "consenso_todos_3": 358,
+      "divergentes_active_learning": 287,
+      "consenso_pct": 55.5
+    },
+    "titulo_lead_counterexample": {
+      "dozero_7_5m_cv5_titulo_f1": 0.683,
+      "dozero_7_5m_cv5_titulo_lead_f1": 0.633,
+      "tfidf_cv5_titulo_f1": 0.663,
+      "tfidf_cv5_titulo_lead_f1": 0.604
+    }
+  },
+  "rotulos_3classes": {
+    "n_total": 1199,
+    "splits": {
+      "train": 839,
+      "val": 120,
+      "test": 240
+    },
+    "classes": [
+      "Negativo",
+      "Neutro",
+      "Positivo"
+    ],
+    "models": {
+      "Léxico + VADER": {
+        "role": "em produção",
+        "test_240": {
+          "n": 240,
+          "classes": [
+            "Negativo",
+            "Neutro",
+            "Positivo"
+          ],
+          "accuracy": 0.6542,
+          "accuracy_ci95": [
+            0.5917,
+            0.7167
+          ],
+          "f1_macro": 0.449,
+          "f1_macro_ci95": [
+            0.38,
+            0.5249
+          ],
+          "per_class": {
+            "Negativo": {
+              "precision": 0.3778,
+              "recall": 0.4048,
+              "f1": 0.3908,
+              "support": 42
+            },
+            "Neutro": {
+              "precision": 0.7771,
+              "recall": 0.7953,
+              "f1": 0.7861,
+              "support": 171
+            },
+            "Positivo": {
+              "precision": 0.2,
+              "recall": 0.1481,
+              "f1": 0.1702,
+              "support": 27
+            }
+          },
+          "confusion_matrix": [
+            [
+              17,
+              22,
+              3
+            ],
+            [
+              22,
+              136,
+              13
+            ],
+            [
+              6,
+              17,
+              4
+            ]
+          ]
+        },
+        "val_120_f1_macro": 0.3585,
+        "total_eval_seconds": 0.014
+      },
+      "TF-IDF + LinearSVC": {
+        "role": "baseline Cap. 7",
+        "test_240": {
+          "n": 240,
+          "classes": [
+            "Negativo",
+            "Neutro",
+            "Positivo"
+          ],
+          "accuracy": 0.6125,
+          "accuracy_ci95": [
+            0.5458,
+            0.6708
+          ],
+          "f1_macro": 0.5014,
+          "f1_macro_ci95": [
+            0.4295,
+            0.5723
+          ],
+          "per_class": {
+            "Negativo": {
+              "precision": 0.3333,
+              "recall": 0.4286,
+              "f1": 0.375,
+              "support": 42
+            },
+            "Neutro": {
+              "precision": 0.8099,
+              "recall": 0.6725,
+              "f1": 0.7348,
+              "support": 171
+            },
+            "Positivo": {
+              "precision": 0.3182,
+              "recall": 0.5185,
+              "f1": 0.3944,
+              "support": 27
+            }
+          },
+          "confusion_matrix": [
+            [
+              18,
+              17,
+              7
+            ],
+            [
+              33,
+              115,
+              23
+            ],
+            [
+              3,
+              10,
+              14
+            ]
+          ],
+          "roc_auc": 0.7403
+        },
+        "val_120_f1_macro": 0.4971,
+        "total_eval_seconds": 0.85
+      },
+      "TF-IDF + Regressão Logística": {
+        "role": "linear supervisionado",
+        "best_C": 0.25,
+        "val_120_f1_macro": 0.5381,
+        "test_240": {
+          "n": 240,
+          "classes": [
+            "Negativo",
+            "Neutro",
+            "Positivo"
+          ],
+          "accuracy": 0.65,
+          "accuracy_ci95": [
+            0.5874,
+            0.7083
+          ],
+          "f1_macro": 0.5243,
+          "f1_macro_ci95": [
+            0.4442,
+            0.5933
+          ],
+          "per_class": {
+            "Negativo": {
+              "precision": 0.3396,
+              "recall": 0.4286,
+              "f1": 0.3789,
+              "support": 42
+            },
+            "Neutro": {
+              "precision": 0.8493,
+              "recall": 0.7251,
+              "f1": 0.7823,
+              "support": 171
+            },
+            "Positivo": {
+              "precision": 0.3415,
+              "recall": 0.5185,
+              "f1": 0.4118,
+              "support": 27
+            }
+          },
+          "confusion_matrix": [
+            [
+              18,
+              16,
+              8
+            ],
+            [
+              28,
+              124,
+              19
+            ],
+            [
+              7,
+              6,
+              14
+            ]
+          ],
+          "roc_auc": 0.7524
+        },
+        "total_eval_seconds": 0.15
+      },
+      "DoZero-1.5M + LogRegCV": {
+        "role": "embedding ONNX 128-D",
+        "best_C": 0.05,
+        "val_120_f1_macro": 0.5927,
+        "test_240": {
+          "n": 240,
+          "classes": [
+            "Negativo",
+            "Neutro",
+            "Positivo"
+          ],
+          "accuracy": 0.6625,
+          "accuracy_ci95": [
+            0.6,
+            0.725
+          ],
+          "f1_macro": 0.5693,
+          "f1_macro_ci95": [
+            0.4972,
+            0.6466
+          ],
+          "per_class": {
+            "Negativo": {
+              "precision": 0.4231,
+              "recall": 0.5238,
+              "f1": 0.4681,
+              "support": 42
+            },
+            "Neutro": {
+              "precision": 0.8872,
+              "recall": 0.6901,
+              "f1": 0.7763,
+              "support": 171
+            },
+            "Positivo": {
+              "precision": 0.3455,
+              "recall": 0.7037,
+              "f1": 0.4634,
+              "support": 27
+            }
+          },
+          "confusion_matrix": [
+            [
+              22,
+              11,
+              9
+            ],
+            [
+              26,
+              118,
+              27
+            ],
+            [
+              4,
+              4,
+              19
+            ]
+          ],
+          "roc_auc": 0.8197
+        },
+        "total_eval_seconds": 0.71
+      },
+      "DoZero-7.5M + LogRegCV": {
+        "role": "embedding ONNX 256-D",
+        "best_C": 0.25,
+        "val_120_f1_macro": 0.6027,
+        "test_240": {
+          "n": 240,
+          "classes": [
+            "Negativo",
+            "Neutro",
+            "Positivo"
+          ],
+          "accuracy": 0.6708,
+          "accuracy_ci95": [
+            0.6083,
+            0.7292
+          ],
+          "f1_macro": 0.5739,
+          "f1_macro_ci95": [
+            0.4973,
+            0.6468
+          ],
+          "per_class": {
+            "Negativo": {
+              "precision": 0.434,
+              "recall": 0.5476,
+              "f1": 0.4842,
+              "support": 42
+            },
+            "Neutro": {
+              "precision": 0.8643,
+              "recall": 0.7076,
+              "f1": 0.7781,
+              "support": 171
+            },
+            "Positivo": {
+              "precision": 0.3617,
+              "recall": 0.6296,
+              "f1": 0.4595,
+              "support": 27
+            }
+          },
+          "confusion_matrix": [
+            [
+              23,
+              13,
+              6
+            ],
+            [
+              26,
+              121,
+              24
+            ],
+            [
+              4,
+              6,
+              17
+            ]
+          ],
+          "roc_auc": 0.839
+        },
+        "total_eval_seconds": 2.08
+      },
+      "BERTimbau (fine-tuning)": {
+        "role": "fine-tuning 110M (camadas 6–11)",
+        "best_epoch": 4,
+        "val_120_f1_history": [
+          0.6038,
+          0.7293,
+          0.7238,
+          0.7296,
+          0.7283
+        ],
+        "val_120_f1_macro": 0.7296,
+        "test_240": {
+          "n": 240,
+          "classes": [
+            "Negativo",
+            "Neutro",
+            "Positivo"
+          ],
+          "accuracy": 0.75,
+          "accuracy_ci95": [
+            0.6958,
+            0.8083
+          ],
+          "f1_macro": 0.6743,
+          "f1_macro_ci95": [
+            0.6003,
+            0.7454
+          ],
+          "per_class": {
+            "Negativo": {
+              "precision": 0.5714,
+              "recall": 0.7619,
+              "f1": 0.6531,
+              "support": 42
+            },
+            "Neutro": {
+              "precision": 0.9149,
+              "recall": 0.7544,
+              "f1": 0.8269,
+              "support": 171
+            },
+            "Positivo": {
+              "precision": 0.4419,
+              "recall": 0.7037,
+              "f1": 0.5429,
+              "support": 27
+            }
+          },
+          "confusion_matrix": [
+            [
+              32,
+              7,
+              3
+            ],
+            [
+              21,
+              129,
+              21
+            ],
+            [
+              3,
+              5,
+              19
+            ]
+          ],
+          "roc_auc": 0.8902
+        },
+        "total_eval_seconds": 241.63,
+        "config": {
+          "model_id": "neuralmind/bert-base-portuguese-cased",
+          "epochs_max": 5,
+          "best_epoch": 4,
+          "batch_size": 16,
+          "lr": 3e-05,
+          "max_length": 48,
+          "freeze_bottom_layers": 6
+        }
+      }
+    },
+    "mcnemar": [
+      {
+        "modelo_a": "BERTimbau (fine-tuning)",
+        "modelo_b": "TF-IDF + Regressão Logística",
+        "test_240": {
+          "a_only_correct_b": 51,
+          "b_only_correct_c": 27,
+          "discordant": 78,
+          "p_value": 0.0092,
+          "significant_at_0_05": true,
+          "method": "chi2_continuity_corrected"
+        }
+      },
+      {
+        "modelo_a": "BERTimbau (fine-tuning)",
+        "modelo_b": "DoZero-7.5M + LogRegCV",
+        "test_240": {
+          "a_only_correct_b": 44,
+          "b_only_correct_c": 25,
+          "discordant": 69,
+          "p_value": 0.0302,
+          "significant_at_0_05": true,
+          "method": "chi2_continuity_corrected"
+        }
+      },
+      {
+        "modelo_a": "BERTimbau (fine-tuning)",
+        "modelo_b": "Léxico + VADER",
+        "test_240": {
+          "a_only_correct_b": 56,
+          "b_only_correct_c": 33,
+          "discordant": 89,
+          "p_value": 0.0197,
+          "significant_at_0_05": true,
+          "method": "chi2_continuity_corrected"
+        }
+      },
+      {
+        "modelo_a": "DoZero-7.5M + LogRegCV",
+        "modelo_b": "TF-IDF + Regressão Logística",
+        "test_240": {
+          "a_only_correct_b": 39,
+          "b_only_correct_c": 34,
+          "discordant": 73,
+          "p_value": 0.6397,
+          "significant_at_0_05": false,
+          "method": "chi2_continuity_corrected"
+        }
+      },
+      {
+        "modelo_a": "DoZero-7.5M + LogRegCV",
+        "modelo_b": "Léxico + VADER",
+        "test_240": {
+          "a_only_correct_b": 48,
+          "b_only_correct_c": 44,
+          "discordant": 92,
+          "p_value": 0.7545,
+          "significant_at_0_05": false,
+          "method": "chi2_continuity_corrected"
+        }
+      },
+      {
+        "modelo_a": "TF-IDF + Regressão Logística",
+        "modelo_b": "Léxico + VADER",
+        "test_240": {
+          "a_only_correct_b": 44,
+          "b_only_correct_c": 45,
+          "discordant": 89,
+          "p_value": 1.0,
+          "significant_at_0_05": false,
+          "method": "chi2_continuity_corrected"
+        }
+      }
+    ],
+    "headline_probes": [
+      {
+        "origem": "Cap. 7",
+        "esperado": "Positivo",
+        "titulo": "Dólar cai e inflação diminui",
+        "vader_pred": "Negativo",
+        "vader_score": -0.517,
+        "tfidf_logreg_pred": "Negativo",
+        "tfidf_logreg_conf": 0.377,
+        "dozero_7_5m_pred": "Negativo",
+        "dozero_7_5m_conf": 0.524,
+        "bertimbau_pred": "Positivo",
+        "bertimbau_conf": 0.765
+      },
+      {
+        "origem": "Cap. 7 (OOV)",
+        "esperado": "Negativo",
+        "titulo": "EUA tem maior número de deportações nos últimos anos",
+        "vader_pred": "Neutro",
+        "vader_score": 0.0,
+        "tfidf_logreg_pred": "Negativo",
+        "tfidf_logreg_conf": 0.414,
+        "dozero_7_5m_pred": "Negativo",
+        "dozero_7_5m_conf": 0.484,
+        "bertimbau_pred": "Negativo",
+        "bertimbau_conf": 0.964
+      },
+      {
+        "origem": "Site (contexto)",
+        "esperado": "Positivo",
+        "titulo": "Ibovespa interrompe quatro meses de queda",
+        "vader_pred": "Negativo",
+        "vader_score": -0.433,
+        "tfidf_logreg_pred": "Negativo",
+        "tfidf_logreg_conf": 0.414,
+        "dozero_7_5m_pred": "Negativo",
+        "dozero_7_5m_conf": 0.657,
+        "bertimbau_pred": "Negativo",
+        "bertimbau_conf": 0.907
+      },
+      {
+        "origem": "Site (contexto)",
+        "esperado": "Negativo",
+        "titulo": "Petróleo sobe após escalada de conflito",
+        "vader_pred": "Positivo",
+        "vader_score": 0.367,
+        "tfidf_logreg_pred": "Negativo",
+        "tfidf_logreg_conf": 0.396,
+        "dozero_7_5m_pred": "Negativo",
+        "dozero_7_5m_conf": 0.414,
+        "bertimbau_pred": "Positivo",
+        "bertimbau_conf": 0.927
+      },
+      {
+        "origem": "Site (hero)",
+        "esperado": "Negativo",
+        "titulo": "CVC desaba 15% após balanço do 1º trimestre",
+        "vader_pred": "Neutro",
+        "vader_score": 0.0,
+        "tfidf_logreg_pred": "Positivo",
+        "tfidf_logreg_conf": 0.385,
+        "dozero_7_5m_pred": "Positivo",
+        "dozero_7_5m_conf": 0.538,
+        "bertimbau_pred": "Negativo",
+        "bertimbau_conf": 0.896
+      },
+      {
+        "origem": "Site (exemplo)",
+        "esperado": "Neutro",
+        "titulo": "Receita divulga regras do IR 2025",
+        "vader_pred": "Neutro",
+        "vader_score": 0.0,
+        "tfidf_logreg_pred": "Neutro",
+        "tfidf_logreg_conf": 0.404,
+        "dozero_7_5m_pred": "Neutro",
+        "dozero_7_5m_conf": 0.398,
+        "bertimbau_pred": "Neutro",
+        "bertimbau_conf": 0.745
+      },
+      {
+        "origem": "Site (exemplo)",
+        "esperado": "Positivo",
+        "titulo": "Lucro do Nubank cresce 41% no 1º tri",
+        "vader_pred": "Positivo",
+        "vader_score": 0.441,
+        "tfidf_logreg_pred": "Positivo",
+        "tfidf_logreg_conf": 0.537,
+        "dozero_7_5m_pred": "Positivo",
+        "dozero_7_5m_conf": 0.795,
+        "bertimbau_pred": "Positivo",
+        "bertimbau_conf": 0.965
+      },
+      {
+        "origem": "Site (exemplo)",
+        "esperado": "Negativo",
+        "titulo": "Casas Bahia pede recuperação judicial",
+        "vader_pred": "Positivo",
+        "vader_score": 0.433,
+        "tfidf_logreg_pred": "Negativo",
+        "tfidf_logreg_conf": 0.406,
+        "dozero_7_5m_pred": "Negativo",
+        "dozero_7_5m_conf": 0.414,
+        "bertimbau_pred": "Negativo",
+        "bertimbau_conf": 0.933
+      },
+      {
+        "origem": "Cap. 7 extra",
+        "esperado": "Negativo",
+        "titulo": "Banco Central eleva juros após disparada nos preços de alimentos",
+        "vader_pred": "Neutro",
+        "vader_score": 0.0,
+        "tfidf_logreg_pred": "Negativo",
+        "tfidf_logreg_conf": 0.383,
+        "dozero_7_5m_pred": "Negativo",
+        "dozero_7_5m_conf": 0.45,
+        "bertimbau_pred": "Negativo",
+        "bertimbau_conf": 0.529
+      }
+    ]
+  }
+}

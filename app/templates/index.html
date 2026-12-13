@@ -104,6 +104,7 @@
 
   /* ── Cartões ── */
   .grid { display: grid; gap: 18px; }
+  .grid > * { min-width: 0; }
   .g2 { grid-template-columns: repeat(2, 1fr); }
   .g3 { grid-template-columns: repeat(3, 1fr); }
   .g4 { grid-template-columns: repeat(4, 1fr); }
@@ -123,7 +124,7 @@
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip { font-family: var(--mono); font-size: 14px; padding: 4px 11px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); }
   .vec { font-family: var(--mono); font-size: 14px; color: var(--muted); overflow-x: auto; white-space: nowrap; }
-  .tag { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 13.5px; font-weight: 600; }
+  .tag { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
   .tag.pos { background: var(--pos-soft); color: var(--pos); }
   .tag.neg { background: var(--neg-soft); color: var(--neg); }
   .tag.neu { background: var(--neu-soft); color: var(--neu); }
@@ -169,12 +170,47 @@
   .note p { margin-bottom: 8px; } .note p:last-child { margin-bottom: 0; }
   h3.k { margin: 34px 0 10px; font-size: 18px; }
 
-  /* ── Modelos ── */
+  /* ── Modelos e tabelas de avaliação ── */
   .models .card { display: flex; flex-direction: column; }
   .status { align-self: flex-start; margin-bottom: 14px; padding: 3px 11px; border-radius: 999px; font-family: var(--mono); font-size: 12px; background: var(--neu-soft); color: var(--neu); }
   .status.on { background: var(--accent-soft); color: var(--accent); }
+  .status.win { background: var(--pos-soft); color: var(--pos); }
   .metrics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
   .metrics span { font-size: 14px; padding: 5px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+
+  .tbl-wrap { margin-top: 16px; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  table.bench { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  table.bench th, table.bench td { padding: 11px 11px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.bench.compact th, table.bench.compact td { padding: 9px 8px; }
+  table.bench tbody tr:last-child td { border-bottom: 0; }
+  table.bench thead th { font-family: var(--mono); font-size: 11.5px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--surface-2); white-space: nowrap; }
+  table.bench td.num, table.bench th.num { text-align: right; white-space: nowrap; font-family: var(--mono); font-size: 13px; }
+  table.bench tr.best td { background: color-mix(in srgb, var(--pos-soft) 45%, var(--surface)); }
+  .m-name { font-weight: 600; color: var(--ink); display: block; white-space: nowrap; }
+  .m-role { font-family: var(--mono); font-size: 12px; color: var(--muted); display: block; margin-top: 2px; }
+  .ci-cell { min-width: 185px; }
+  .ci-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-family: var(--mono); font-size: 13.5px; }
+  .ci-rng { font-size: 12px; color: var(--muted); }
+  .ci-track { position: relative; height: 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); margin-top: 6px; overflow: hidden; }
+  .ci-bar { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 42%, transparent); border-radius: 999px; }
+  tr.best .ci-bar { background: color-mix(in srgb, var(--pos) 55%, transparent); }
+  .ci-dot { position: absolute; top: -1px; width: 3px; bottom: -1px; background: var(--accent); border-radius: 2px; transform: translateX(-50%); }
+  tr.best .ci-dot { background: var(--pos); }
+
+  .cm-card h4 { font-family: var(--sans); font-size: 15px; font-weight: 600; margin: 0 0 4px; color: var(--ink); }
+  .cm-sub { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 12px; display: block; }
+  table.cm { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12.5px; font-variant-numeric: tabular-nums; text-align: center; }
+  table.cm th, table.cm td { padding: 7px 6px; border: 1px solid var(--line); }
+  table.cm thead th { background: var(--surface-2); color: var(--muted); font-weight: 500; font-size: 11.5px; }
+  table.cm tbody th { background: var(--surface-2); color: var(--muted); font-weight: 500; text-align: left; padding-left: 9px; font-size: 11.5px; }
+  table.cm td.diag { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .cm-card.win table.cm td.diag { background: var(--pos-soft); color: var(--pos); }
+
+  .probe-hl { min-width: 230px; max-width: 340px; font-weight: 500; color: var(--ink); line-height: 1.4; }
+  .probe-src { font-family: var(--mono); font-size: 11.5px; color: var(--muted); display: block; margin-top: 3px; font-weight: 400; }
+  .pred-cell { white-space: nowrap; }
+  .pred-prob { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: 5px; }
+  .pred-miss { opacity: .78; }
 
   /* ── Rodapé ── */
   .stack-chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 8px; }
@@ -357,20 +393,219 @@
   <section id="modelos" aria-labelledby="t-modelos">
     <div class="wrap">
       <p class="eyebrow">04 · Avaliação</p>
-      <h2 id="t-modelos">Modelos comparados no mesmo teste</h2>
-      <p class="lead">A pergunta do projeto é simples: quanto um modelo mais sofisticado melhora sobre um baseline barato? A resposta só vale se todos forem medidos no mesmo conjunto de teste e com incerteza reportada.</p>
+      <h2 id="t-modelos">Modelos comparados sem vazamento de dados</h2>
+      <p class="lead">Quanto um modelo mais sofisticado melhora sobre um baseline barato — e quando ele perde por falta de dados? Avaliamos seis abordagens sob o mesmo protocolo estatístico, com intervalo de confiança de 95% via bootstrap (<code>B = 1.000</code>) e teste de significância de McNemar.</p>
 
-      <div class="grid g3 models" style="margin-top:32px">
-        <div class="card"><span class="status on">baseline atual</span><h3>Léxico + VADER</h3><p>Dicionário de palavras financeiras somado a um analisador de sentimento por regras. Rápido, sem treino, é o ponto de partida.</p></div>
-        <div class="card"><span class="status">em desenvolvimento</span><h3>TF-IDF + regressão logística</h3><p>Representa cada título pela importância de suas palavras e aprende os pesos a partir dos rótulos. Clássico e interpretável.</p></div>
-        <div class="card"><span class="status">em desenvolvimento</span><h3>BERTimbau (fine-tuning)</h3><p>Modelo de linguagem pré-treinado em português, ajustado à tarefa. Entende contexto: “queda” depende do que caiu.</p></div>
+      <div class="grid g4 models" style="margin-top:32px">
+        <div class="card"><span class="status on">em produção</span><h3>Léxico + VADER</h3><p>Dicionário financeiro em português somado ao analisador por regras VADER (<code>|score| &gt; 0,05</code>). Sem treino, roda durante a coleta.</p></div>
+        <div class="card"><span class="status">avaliado · linear</span><h3>TF-IDF + Linear / LogReg</h3><p>Unigramas e bigramas com escala sublinear e regularização escolhida apenas na validação temporal. Rápido e interpretável.</p></div>
+        <div class="card"><span class="status">avaliado · ONNX CPU</span><h3>DoZero-Embed-PT</h3><p>Embeddings densos compactos nativos em PT-BR (<code>1.5M</code> e <code>7.5M</code>, ONNX fp32 congelado) com classificador linear regularizado.</p></div>
+        <div class="card"><span class="status win">vencedor · 3 classes</span><h3>BERTimbau (fine-tuning)</h3><p><code>110M</code> parâmetros (camadas <code>6–11</code> ajustadas, perda balanceada por classe e seleção de época na validação temporal).</p></div>
       </div>
 
-      <h3 class="k">Como os resultados serão reportados</h3>
-      <div class="metrics">
-        <span>F1 macro</span><span>Precisão e recall por classe</span><span>Matriz de confusão</span><span>Intervalo de confiança (bootstrap)</span><span>Teste de significância (McNemar)</span><span>Análise qualitativa de erros</span>
+      {% if s.avaliacao and s.avaliacao.rotulos_3classes %}
+      {% set r3 = s.avaliacao.rotulos_3classes %}
+      <h3 class="k">1. Benchmark oficial em 3 classes (teste temporal, <code>n = {{ r3.splits.test }}</code> mais recentes de <code>{{ r3.n_total_fmt }}</code>)</h3>
+      <p class="sub" style="font-size:15.5px">Hiperparâmetros e melhor época escolhidos exclusivamente em <code>val</code> (<code>n = {{ r3.splits.val }}</code>) após treino em <code>train</code> (<code>n = {{ r3.splits.train }}</code>); o conjunto <code>test</code> (<code>n = {{ r3.splits.test }}</code>) foi avaliado uma única vez.</p>
+
+      <div class="tbl-wrap" role="region" aria-label="Resultados no teste temporal de 3 classes" tabindex="0">
+        <table class="bench">
+          <thead>
+            <tr>
+              <th scope="col">Modelo</th>
+              <th scope="col">F1 Macro [IC 95%]</th>
+              <th scope="col" class="num">Acurácia</th>
+              <th scope="col" class="num">ROC-AUC</th>
+              <th scope="col" class="num">F1 Neg / Neu / Pos</th>
+              <th scope="col" class="num">Tempo CPU</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for m in r3.models %}
+            <tr class="{{ 'best' if m.is_best else '' }}">
+              <td><span class="m-name">{{ m.nome }}</span><span class="m-role">{{ m.role }} · val F1 {{ m.val_f1 }}</span></td>
+              <td class="ci-cell">
+                <div class="ci-top"><strong>{{ m.f1_macro }}</strong><span class="ci-rng">[{{ m.ci_low }}; {{ m.ci_high }}]</span></div>
+                <div class="ci-track" aria-hidden="true">
+                  <div class="ci-bar" style="left:{{ m.ci_left_pct }}%;width:{{ m.ci_width_pct }}%"></div>
+                  <div class="ci-dot" style="left:{{ m.point_pct }}%"></div>
+                </div>
+              </td>
+              <td class="num">{{ m.acc }}</td>
+              <td class="num">{{ m.roc_auc }}</td>
+              <td class="num">{{ m.f1_neg }} / {{ m.f1_neu }} / {{ m.f1_pos }}</td>
+              <td class="num">{{ m.tempo_s }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
       </div>
-      <p class="sub" style="margin-top:14px;font-size:15px">Com poucos exemplos positivos e negativos no teste, os intervalos serão largos, e a página mostrará isso em vez de esconder.</p>
+
+      <h3 class="k">Matrizes de confusão no teste temporal (<code>n = {{ r3.splits.test }}</code>: 42 Neg · 171 Neu · 27 Pos)</h3>
+      <div class="grid g3" style="margin-top:14px">
+        {% for m in r3.models if m.nome in ['Léxico + VADER', 'DoZero-7.5M + LogRegCV', 'BERTimbau (fine-tuning)'] %}
+        <div class="card cm-card {{ 'win' if m.is_best else '' }}">
+          <h4>{{ m.nome }}</h4>
+          <span class="cm-sub">F1 macro {{ m.f1_macro }} · P/R Pos {{ m.prec_pos }}/{{ m.rec_pos }} · Neg {{ m.prec_neg }}/{{ m.rec_neg }}</span>
+          <table class="cm" aria-label="Matriz de confusão de {{ m.nome }}">
+            <thead>
+              <tr><th scope="col">Real \ Prev</th><th scope="col">Neg</th><th scope="col">Neu</th><th scope="col">Pos</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Neg (42)</th><td class="diag">{{ m.cm[0][0] }}</td><td>{{ m.cm[0][1] }}</td><td>{{ m.cm[0][2] }}</td></tr>
+              <tr><th scope="row">Neu (171)</th><td>{{ m.cm[1][0] }}</td><td class="diag">{{ m.cm[1][1] }}</td><td>{{ m.cm[1][2] }}</td></tr>
+              <tr><th scope="row">Pos (27)</th><td>{{ m.cm[2][0] }}</td><td>{{ m.cm[2][1] }}</td><td class="diag">{{ m.cm[2][2] }}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="grid g2" style="margin-top:20px">
+        <div class="card">
+          <h3>Significância estatística · McNemar (3 classes)</h3>
+          <p style="margin-bottom:12px">Compara os acertos discordantes (<code>b</code> só A acerta vs. <code>c</code> só B acerta) sobre os mesmos {{ r3.splits.test }} títulos do teste temporal.</p>
+          <div class="tbl-wrap" style="margin-top:0;box-shadow:none">
+            <table class="bench compact">
+              <thead>
+                <tr><th scope="col">Par comparado</th><th scope="col" class="num">b / c</th><th scope="col" class="num">p-valor</th><th scope="col">α = 0,05</th></tr>
+              </thead>
+              <tbody>
+                {% for mc in r3.mcnemar %}
+                <tr>
+                  <td>{{ mc.par }}</td>
+                  <td class="num">{{ mc.b }} / {{ mc.c }}</td>
+                  <td class="num">{{ mc.p_valor }}</td>
+                  <td>{% if mc.sig %}<span class="tag pos">Significativo</span>{% else %}<span class="tag neu">Sem diferença</span>{% endif %}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {% if s.avaliacao.cap7_binario %}
+        {% set c7 = s.avaliacao.cap7_binario %}
+        <div class="card">
+          <h3>Velocidade real em CPU · ONNX vs. PyTorch</h3>
+          <p style="margin-bottom:12px">Medição local em CPU (fp32, 4 threads) comparando throughput em lote e latência unitária sem GPU.</p>
+          <div class="tbl-wrap" style="margin-top:0;box-shadow:none">
+            <table class="bench compact">
+              <thead>
+                <tr><th scope="col">Modelo</th><th scope="col">Backend</th><th scope="col" class="num">Títulos/s</th><th scope="col" class="num">1 título</th><th scope="col" class="num">Speedup</th></tr>
+              </thead>
+              <tbody>
+                {% for sp in c7.cpu_speed %}
+                <tr>
+                  <td><span class="m-name">{{ sp.nome }}</span><span class="m-role">{{ sp.params }} parâmetros</span></td>
+                  <td class="mono" style="font-size:12.5px">{{ sp.backend }}</td>
+                  <td class="num"><strong>{{ sp.tps }}</strong></td>
+                  <td class="num">{{ sp.latency_ms }}</td>
+                  <td class="num"><strong>{{ sp.speedup }}</strong></td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <p class="sub" style="margin-top:12px;font-size:14px"><code>DoZero-7.5M</code> (<code>29,3 MB</code> em ONNX) entrega <code>0,839</code> de ROC-AUC no teste de 3 classes com latência <code>5,6×</code> menor e throughput <code>10,1×</code> maior que o <code>BERTimbau</code>.</p>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      {% if s.avaliacao and s.avaliacao.cap7_binario %}
+      {% set c7 = s.avaliacao.cap7_binario %}
+      <h3 class="k">2. Contraexemplo controlado: o experimento binário inicial (<code>n = {{ c7.n_rotuladas }}</code> + <code>{{ c7.n_sem_rotulo }}</code> sem rótulo)</h3>
+      <p class="sub" style="font-size:15.5px">Antes do dataset de 3 classes, rodamos o mesmo protocolo sobre as <code>{{ c7.n_rotuladas }}</code> manchetes binárias do Capítulo 7 (<code>108</code> Positivas / <code>92</code> Negativas, sem classe <em>Neutro</em>, <code>n = 160</code> por treino). Os números mostram por que <em>fine-tuning</em> falha quando o gargalo está nos rótulos.</p>
+
+      <div class="tbl-wrap" role="region" aria-label="Resultados no experimento binário inicial de 200 notícias" tabindex="0">
+        <table class="bench">
+          <thead>
+            <tr>
+              <th scope="col">Modelo</th>
+              <th scope="col" class="num">OOF-200 F1 [IC 95%]</th>
+              <th scope="col" class="num">OOF Acc</th>
+              <th scope="col" class="num">OOF AUC</th>
+              <th scope="col" class="num">Temporal F1 / AUC</th>
+              <th scope="col" class="num">Cap.7 F1</th>
+              <th scope="col" class="num">Tempo</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for m in c7.models %}
+            <tr class="{{ 'best' if m.is_best else '' }}">
+              <td><span class="m-name">{{ m.nome }}</span></td>
+              <td class="num"><strong>{{ m.oof_f1 }}</strong> <span class="ci-rng">[{{ m.ci_low }}; {{ m.ci_high }}]</span></td>
+              <td class="num">{{ m.oof_acc }}</td>
+              <td class="num">{{ m.oof_auc }}</td>
+              <td class="num">{{ m.temp_f1 }} / {{ m.temp_auc }}</td>
+              <td class="num">{{ m.cap7_f1 }}</td>
+              <td class="num">{{ m.tempo_s }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid g3" style="margin-top:18px">
+        <div class="card">
+          <span class="n">McNemar em n = 200</span>
+          <h3>Empate estatístico</h3>
+          <p>Com <code>n = 200</code>, os ICs de 95% têm largura de <code>±6–7 p.p.</code> e <strong>nenhum par atingiu p &lt; 0,05</strong> (<code>DoZero-7.5M</code> vs. <code>TF-IDF + LogReg</code>: <code>27/27</code> discordantes, <code>p = 0,8918</code>; <code>BERTimbau</code> vs. <code>TF-IDF + LogReg</code>: <code>p = 0,1886</code>).</p>
+        </div>
+        <div class="card">
+          <span class="n">Contraexemplo · titulo_lead</span>
+          <h3>Mais texto piorou a CV</h3>
+          <p>Concatenar até <code>350</code> caracteres do corpo HTML derrubou o F1 em validação cruzada de todos os modelos (<code>DoZero-7.5M</code>: <code>0,683 → 0,633</code>; <code>TF-IDF</code>: <code>0,663 → 0,604</code>): legendas e créditos diluem o sinal em amostras pequenas.</p>
+        </div>
+        <div class="card">
+          <span class="n">Active Learning · {{ c7.agreement.total }} sem rótulo</span>
+          <h3>{{ c7.agreement.consenso }} consensos ({{ c7.agreement.consenso_pct }}%)</h3>
+          <p><code>TF-IDF + LogReg</code>, <code>DoZero-7.5M</code> e <code>BERTimbau</code> divergem em <strong>{{ c7.agreement.divergentes }} manchetes ({{ c7.agreement.divergentes_pct }}%)</strong> — concentradas justamente em fatos informativos/neutros, formando uma fila objetiva para revisão humana.</p>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if s.avaliacao and s.avaliacao.rotulos_3classes and s.avaliacao.rotulos_3classes.probes %}
+      <h3 class="k">3. Análise qualitativa nas manchetes de contexto do projeto e do Cap. 7</h3>
+      <p class="sub" style="font-size:15.5px">Previsões dos modelos treinados no conjunto oficial de 3 classes sobre as frases-armadilha discutidas na seção <code>01 · O problema</code> e no livro (probabilidade da classe prevista entre parênteses; score composto no VADER).</p>
+
+      <div class="tbl-wrap" role="region" aria-label="Teste qualitativo em manchetes financeiras" tabindex="0">
+        <table class="bench">
+          <thead>
+            <tr>
+              <th scope="col">Manchete</th>
+              <th scope="col">Esperado</th>
+              <th scope="col">Léxico + VADER</th>
+              <th scope="col">TF-IDF + LogReg</th>
+              <th scope="col">DoZero-7.5M</th>
+              <th scope="col">BERTimbau FT</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in s.avaliacao.rotulos_3classes.probes %}
+            <tr>
+              <td class="probe-hl">“{{ p.titulo }}”<span class="probe-src">{{ p.origem }}</span></td>
+              <td class="pred-cell"><span class="tag {{ p.esperado_cls }}">{{ p.esperado }}</span></td>
+              <td class="pred-cell {{ '' if p.vader_ok else 'pred-miss' }}"><span class="tag {{ p.vader_cls }}">{{ p.vader_pred }}</span><span class="pred-prob">({{ p.vader_score }})</span></td>
+              <td class="pred-cell {{ '' if p.tfidf_ok else 'pred-miss' }}"><span class="tag {{ p.tfidf_cls }}">{{ p.tfidf_pred }}</span><span class="pred-prob">({{ p.tfidf_conf }})</span></td>
+              <td class="pred-cell {{ '' if p.dozero_ok else 'pred-miss' }}"><span class="tag {{ p.dozero_cls }}">{{ p.dozero_pred }}</span><span class="pred-prob">({{ p.dozero_conf }})</span></td>
+              <td class="pred-cell {{ '' if p.bert_ok else 'pred-miss' }}"><span class="tag {{ p.bert_cls }}">{{ p.bert_pred }}</span><span class="pred-prob">({{ p.bert_conf }})</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>Três lições práticas de engenharia de IA.</strong> (1) <em>Qualidade de rótulo vem antes de escala de parâmetros:</em> em <code>n = 160</code> binário sem classe <em>Neutro</em>, ajustar <code>42,5M</code> de parâmetros do <code>BERTimbau</code> custou <code>164×</code> mais tempo e ficou atrás de modelos lineares (<code>0,584</code> vs. <code>0,644</code>); com <code>1.199</code> títulos e guia de 3 classes, o mesmo fine-tuning abriu <code>+15,0 p.p.</code> de F1 macro sobre <code>TF-IDF + LogReg</code> (<code>p = 0,0092</code>) e <code>+10,0 p.p.</code> sobre <code>DoZero-7.5M</code> (<code>p = 0,0302</code>).</p>
+        <p>(2) <em>Onde o léxico tropeça e onde o contexto ainda falha:</em> em “Casas Bahia pede <em>recuperação</em> judicial”, o dicionário soma peso positivo para <em>recuperação</em>, enquanto os três modelos supervisionados cravam <em>Negativo</em>. Já inversões compostas como “Ibovespa interrompe quatro meses de queda” e “Petróleo sobe após escalada de conflito” ainda enganam o transformer — mostrando que o problema semântico da seção 01 continua aberto nos casos de segunda ordem.</p>
+      </div>
+      {% elif not s.avaliacao %}
+      <div class="note" style="margin-top:24px">
+        <p><strong>Métricas locais não encontradas.</strong> Execute <code>python scripts/run_benchmark.py</code> para gerar <code>data/benchmarks/avaliacao_modelos.json</code> com os resultados completos, intervalos de confiança e testes de McNemar.</p>
+      </div>
+      {% endif %}
     </div>
   </section>
 
@@ -380,7 +615,7 @@
       <p class="eyebrow">05 · Reprodutibilidade</p>
       <h2 id="t-stack">Código aberto e reproduzível</h2>
       <p class="sub">Os rótulos são publicados com <code>id</code>, <code>url</code>, fonte, data e classe. O texto dos artigos não é redistribuído, por respeito aos direitos dos veículos. A amostra é regenerada por script com semente fixa.</p>
-      <div class="stack-chips"><span>Python</span><span>Flask</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>pandas</span><span>scikit-learn</span><span>VADER</span><span>pytest</span><span>Hugging Face (planejado)</span></div>
+      <div class="stack-chips"><span>Python</span><span>Flask</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>pandas</span><span>scikit-learn</span><span>SciPy (Bootstrap &amp; McNemar)</span><span>VADER</span><span>ONNX Runtime (DoZero-Embed-PT)</span><span>PyTorch &amp; Transformers (BERTimbau)</span><span>pytest</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/ronaldandrade/noticias" target="_blank" rel="noopener">Ver repositório ↗</a><a class="btn" href="/noticias">Explorar a base coletada</a></div>
     </div>
   </section>

@@ -52,6 +52,13 @@ pip install -e ".[dev]"
 pytest
 ```
 
+Para instalar também os backends de embeddings ONNX (`DoZero-Embed-PT`) e PyTorch/Transformers (`BERTimbau`) e reexecutar o benchmark estatístico sem *data leakage* (gera `data/benchmarks/avaliacao_modelos.json`, lido automaticamente pela página `/`):
+
+```bash
+pip install -e ".[dev,ml,onnx]"
+python scripts/run_benchmark.py --suite all
+```
+
 Para exportar o banco bruto (requer `DATABASE_URL` configurada) e gerar a amostra estratificada para anotação:
 
 ```bash
@@ -82,14 +89,25 @@ noticias/
 │   ├── templates/                      # Templates HTML (index, noticias, noticia, dashboard)
 │   └── static/                         # Arquivos estáticos (CSS)
 ├── src/noticias_nlp/
-│   └── data/
-│       ├── export.py                   # Exportação segura da tabela Noticia para Parquet e CSV.gz
-│       └── cleaning.py                 # Filtros de encoding (UOL/mojibake), idioma inglês e tamanho mínimo
+│   ├── data/
+│   │   ├── export.py                   # Exportação segura da tabela Noticia para Parquet e CSV.gz
+│   │   └── cleaning.py                 # Filtros de encoding (UOL/mojibake), idioma inglês e tamanho mínimo
+│   ├── features/
+│   │   ├── text.py                     # Limpeza HTML, modos titulo/titulo_lead e splits sem data leakage
+│   │   └── dozero.py                   # Encoder ONNX fp32 (mean pooling mascarado + norma L2) do DoZero
+│   ├── models/
+│   │   ├── baselines.py                # VADER + léxico, TF-IDF + SVM/LogReg e LogRegCV sobre embeddings
+│   │   └── bertimbau.py                # Fine-tuning do BERTimbau (camadas 6–11, perda balanceada)
+│   └── evaluation/
+│       └── metrics.py                  # F1 macro, matriz de confusão, bootstrap IC 95% e teste de McNemar
 ├── scripts/
 │   ├── export_raw_data.py              # CLI de extração da base relacional para data/raw/
-│   └── build_annotation_sample.py      # Limpeza, deduplicação e sorteio estratificado por fonte x mês
+│   ├── build_annotation_sample.py      # Limpeza, deduplicação e sorteio estratificado por fonte x mês
+│   └── run_benchmark.py                # Benchmark reprodutível (3 classes rotulos.csv e binário Cap. 7)
 ├── data/
 │   ├── labels/rotulos.csv              # Dataset anotado (1.199 títulos, 3 classes e split temporal)
+│   ├── benchmarks/
+│   │   └── avaliacao_modelos.json      # Métricas consolidadas, ICs bootstrap, McNemar e latência em CPU
 │   ├── raw/                            # Exportações brutas locais (ignoradas no Git)
 │   ├── processed/                      # Datasets processados locais (ignorados no Git)
 │   └── annotations/                    # Arquivos intermediários de anotação (ignorados no Git)
@@ -97,7 +115,10 @@ noticias/
 │   └── guia_anotacao.md                # Critérios de rotulação, composição do dataset e limitações
 ├── tests/
 │   ├── test_cleaning.py                # Testes de detecção de encoding, idioma e filtragem
-│   └── test_export.py                  # Testes de extração de fonte por URL
+│   ├── test_export.py                  # Testes de extração de fonte por URL
+│   ├── test_evaluation_and_features.py # Testes de splits temporais, pooling DoZero, bootstrap e McNemar
+│   └── test_web_and_service.py         # Testes de formatação PT-BR e carregamento de métricas da home
+├── DESIGN.md                           # Brief visual e registro de decisões de interface da aplicação
 ├── notebooks/
 │   └── classificador_finbert.ipynb     # Estudos com FinBERT
 ├── migrations/                         # Migrações Alembic do banco de dados (PostgreSQL)
@@ -152,11 +173,41 @@ As regras completas de rotulação e as limitações do conjunto estão document
 
 ### 4. Modelos de sentimento e resultados obtidos
 
-O projeto compara abordagens sob o mesmo conjunto de teste temporal, priorizando **F1 macro** por conta do desbalanceamento entre classes:
+Todos os modelos são avaliados sem *data leakage* (vetorizadores, hiperparâmetros `C` e escolha de época ajustados estritamente em `train`/`val`, avaliando `test` uma única vez), reportando **F1 macro**, intervalo de confiança de **95% via bootstrap** ($B = 1.000$) e **teste de significância de McNemar** ($\alpha = 0{,}05$). Esses experimentos e o script avulso `app/classifier.py` não fazem parte do deploy web: `pandas`, `scikit-learn`, `scipy` e os backends de ML ficam fora do `requirements.txt` e são instalados via `pip install -e .` (ou `pip install -e ".[dev,ml,onnx]"`), enquanto a página `/` lê diretamente o JSON versionado `data/benchmarks/avaliacao_modelos.json`.
 
-- **Baseline lexical (em produção)**: `VADER + léxico financeiro` em `app/services/sentimento_service.py`, executado sem treino durante a coleta.
-- **Baseline supervisionado inicial (`app/classifier.py`)**: pipeline `Scikit-Learn` com `TfidfVectorizer` e `SVC(kernel='linear', class_weight='balanced')`, evitando vazamento de dados na validação cruzada (5-fold) sobre as 200 amostras binárias iniciais (`data/raw/noticias.csv`, o mesmo dataset do Capítulo 7 do livro, baixado automaticamente na primeira execução com `python app/classifier.py`). Esse script não faz parte do deploy: `pandas` e `scikit-learn` ficam fora do `requirements.txt` e vêm com `pip install -e .`:
-  - **Baseline aleatório**: 50% de acurácia.
-  - **Majority class baseline**: 54% (108 positivas vs. 92 negativas).
-  - **Resultado obtido**: acurácia média de **0,61 (± 0,13)** em validação cruzada — superando o acaso em 11 pontos percentuais mesmo com títulos curtos (5–10 palavras), termos financeiros ambíguos e baixo volume de treino.
-- **Próximos modelos no dataset de 3 classes**: `TF-IDF + regressão logística` e fine-tuning de `BERTimbau` / `FinBERT` (em desenvolvimento), reportando F1 macro, precisão e recall por classe, matriz de confusão, intervalo de confiança por bootstrap e teste de McNemar.
+#### 4.1 Benchmark oficial em 3 classes (`data/labels/rotulos.csv`, `n = 1.199` · teste temporal `n = 240`)
+
+Divisão estritamente temporal (`train = 839`, `val = 120`, `test = 240` mais recentes: `42` Negativos, `171` Neutros, `27` Positivos):
+
+| Modelo | Teste-240 F1 Macro **[IC 95%]** | Acurácia | ROC-AUC | F1 Neg / Neu / Pos | Tempo CPU |
+|---|---:|---:|---:|---:|---:|
+| `Léxico + VADER` *(em produção)* | `0,449` `[0,380; 0,525]` | `65,4%` | — | `0,391` / `0,786` / `0,170` | `0,01 s` |
+| `TF-IDF + LinearSVC` *(Cap. 7)* | `0,501` `[0,430; 0,572]` | `61,3%` | `0,740` | `0,375` / `0,735` / `0,394` | `0,85 s` |
+| `TF-IDF + Regressão Logística` | `0,524` `[0,444; 0,593]` | `65,0%` | `0,752` | `0,379` / `0,782` / `0,412` | `0,15 s` |
+| `DoZero-1.5M + LogRegCV` *(ONNX 128-D)* | `0,569` `[0,497; 0,647]` | `66,3%` | `0,820` | `0,468` / `0,776` / `0,463` | `0,71 s` |
+| `DoZero-7.5M + LogRegCV` *(ONNX 256-D)* | `0,574` `[0,497; 0,647]` | `67,1%` | `0,839` | `0,484` / `0,778` / `0,460` | `2,08 s` |
+| **`BERTimbau (fine-tuning, camadas 6–11)`** | **`0,674`** `[0,600; 0,745]` | **`75,0%`** | **`0,890`** | **`0,653` / `0,827` / `0,543`** | `241,63 s` |
+
+- **Significância estatística (McNemar em `n = 240`):** o `BERTimbau` supera com significância estatística o `TF-IDF + Regressão Logística` (`b = 51` vs. `c = 27`, **$p = 0{,}0092$**), o `DoZero-7.5M + LogRegCV` (`44` vs. `25`, **$p = 0{,}0302$**) e o `Léxico + VADER` (`56` vs. `33`, **$p = 0{,}0197$**).
+
+#### 4.2 Contraexemplo controlado: dataset binário inicial (`data/raw/noticias.csv`, `n = 200` + `645` sem rótulo)
+
+Antes da construção do dataset de 3 classes, o mesmo protocolo foi aplicado às `200` manchetes binárias do Capítulo 7 (`108` Positivas / `92` Negativas, sem classe `Neutro`, `n = 160` por treino):
+
+| Modelo (modo `titulo`) | OOF-200 F1 Macro **[IC 95%]** | OOF Acc | OOF AUC | Temporal-40 F1 / AUC | Cap.7-40 F1 | Tempo Eval |
+|---|---:|---:|---:|---:|---:|---:|
+| **`TF-IDF + LinearSVC`** *(Cap. 7)* | **`0,644`** `[0,575; 0,703]` | `64,5%` | **`0,693`** | `0,605` / `0,651` | `0,596` | `0,25 s` |
+| **`TF-IDF + Regressão Logística`** | **`0,644`** `[0,574; 0,705]` | `64,5%` | `0,680` | `0,573` / `0,640` | **`0,649`** | `2,87 s` |
+| **`DoZero-7.5M + LogRegCV`** | **`0,642`** `[0,579; 0,708]` | `64,5%` | `0,680` | `0,594` / `0,579` | `0,546` | `2,53 s` |
+| `DoZero-1.5M + LogRegCV` | `0,623` `[0,555; 0,690]` | `62,5%` | `0,661` | **`0,619`** / `0,637` | `0,596` | `2,49 s` |
+| `BERTimbau (fine-tuning)` | `0,584` `[0,521; 0,645]` | `58,5%` | `0,659` | `0,562` / **`0,688`** | `0,522` | `416,03 s` |
+
+- **Por que o fine-tuning perdeu em `n = 160` e venceu em `n = 1.199`?** Com apenas `160` exemplos de treino forçando manchetes neutras em binário, **nenhum par atingiu $p < 0{,}05$ no McNemar** ($p \ge 0{,}1624$) e os intervalos têm `±6–7 p.p.` de largura. Além disso, concatenar `350` caracteres do corpo HTML (`titulo_lead`) reduziu o F1 em validação cruzada (`DoZero-7.5M`: `0,683 → 0,633`; `TF-IDF`: `0,663 → 0,604`) por ruído de legendas/créditos. Nas `645` notícias sem rótulo, os três modelos concordam em **`358/645` (`55,5%`)**, isolando **`287` (`44,5%`)** divergências como fila de *Active Learning*.
+
+#### 4.3 Velocidade real de inferência em CPU (4 threads, sem GPU)
+
+| Modelo | Parâmetros | Backend | Throughput Lote (títulos/s) | Latência Unitária (1 título) | Speedup vs. BERTimbau |
+|---|---:|---|---:|---:|---:|
+| **DoZero-1.5M** (`6,1 MB`) | `1,5M` | ONNX fp32 | **`1.187`** | **`1,81 ms`** | **`42,1×`** |
+| **DoZero-7.5M** (`29,3 MB`) | `7,5M` | ONNX fp32 | **`285`** | **`7,98 ms`** | **`10,1×`** |
+| **BERTimbau-base** | `110M` | PyTorch fp32 | `28,2` | `44,49 ms` | `1,0×` |
