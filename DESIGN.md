@@ -26,7 +26,8 @@ Web responsiva (desktop `1080px` container + mobile `<= 640px` com rolagem horiz
 
 ## Decisions log
 - 2026-12-13 — Setup rápido aprovado ("manda bala") preservando integralmente os tokens editoriais de `app/templates/index.html` — mantém consistência visual da página principal sem inventar nova paleta.
-- 2026-12-13 — Exibir na seção `04 · Avaliação` tanto o benchmark oficial em 3 classes (`rotulos.csv`, `n = 1.199`, teste temporal `n = 240`) quanto o experimento controlado binário do Cap. 7 (`noticias.csv`, `n = 200` + `645` sem rótulo), velocidade real em CPU (ONNX fp32 vs. PyTorch) e análise qualitativa de manchetes — documenta a transição completa da formulação binária para 3 classes com rigor estatístico (IC 95% bootstrap + McNemar).
+- 2026-12-13 — Exibir na seção de avaliação tanto o benchmark oficial em 3 classes (`rotulos.csv`, `n = 1.199`, teste temporal `n = 240`) quanto o experimento controlado binário do Cap. 7 (`noticias.csv`, `n = 200` + `645` sem rótulo), velocidade real em CPU (ONNX fp32 vs. PyTorch) e análise qualitativa de manchetes — documenta a transição completa da formulação binária para 3 classes com rigor estatístico (IC 95% bootstrap + McNemar).
+- 2026-12-13 — Separar `04 · Modelos utilizados`, `05 · Avaliação experimental` e `06 · Evolução e reprodutibilidade` em `app/templates/index.html`, detalhando a arquitetura de cada família (`VADER`, `TF-IDF`, `DoZero` com citação explícita do paper Stekel 2026 `arXiv:2612.13444v1` e `BERTimbau`), as 4 atualizações estruturais do projeto e corrigindo o cabeçalho/links de categoria em `app/templates/noticias.html`.
 
 ## Open questions
 - Unificar futuramente o tema visual escuro fixo de `/noticias` e `/noticia/<id>` ("Monitor Financeiro BR") e o CSS legado `app/static/styles.css` (`/dashboard`) com os tokens editoriais de `/`? (assumed: manter escopos separados por enquanto para não alterar telas fora do escopo pedido).

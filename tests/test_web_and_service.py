@@ -101,3 +101,20 @@ def test_load_avaliacao_parses_both_suites(tmp_path: Path) -> None:
     mc = parsed["cap7_binario"]["models"][0]
     assert mc["oof_f1"] == "0,644"
     assert parsed["cap7_binario"]["agreement"]["consenso"] == 358
+
+
+def test_index_page_renders_models_paper_and_updates(monkeypatch) -> None:
+    monkeypatch.setenv("DATABASE_URL", "sqlite:///:memory:")
+    from app import create_app
+
+    app = create_app()
+    resp = app.test_client().get("/")
+    assert resp.status_code == 200
+    html = resp.data.decode("utf-8")
+    assert "DoZero: Tiny Portuguese Embedding Models Trained from Scratch" in html
+    assert "arXiv:2612.13444v1" in html
+    assert "Tardelli Ronan Coelho Stekel" in html
+    assert "TF-IDF + LinearSVC e Regressão Logística" in html
+    assert "BERTimbau" in html
+    assert "Atualizações feitas no projeto" in html
+

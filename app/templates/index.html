@@ -232,6 +232,8 @@
       <li class="hide-sm"><a href="#scraper">Scraper</a></li>
       <li class="hide-sm"><a href="#dataset">Dataset</a></li>
       <li class="hide-sm"><a href="#modelos">Modelos</a></li>
+      <li class="hide-sm"><a href="#avaliacao">Avaliação</a></li>
+      <li class="hide-sm"><a href="#atualizacoes">Atualizações</a></li>
       <li><a class="cta" href="/noticias">Ver a base →</a></li>
     </ul>
   </div>
@@ -242,19 +244,20 @@
   <!-- ═══ HERO ═══ -->
   <div class="hero">
     <div class="wrap">
-      <p class="eyebrow">Projeto de NLP · Português do Brasil</p>
+      <p class="eyebrow">Projeto de NLP · Português do Brasil · Atualizado com Benchmark 2026</p>
       <h1>Ensinando máquinas a ler <em>notícias financeiras</em></h1>
-      <p class="lead">Um projeto de ponta a ponta: coletamos notícias em português, construímos um dataset anotado com critérios explícitos e comparamos modelos de análise de sentimento, com atenção ao que os números realmente provam.</p>
+      <p class="lead">Um projeto de ponta a ponta: coletamos notícias em português diariamente, construímos um dataset anotado em 3 classes com divisão temporal e comparamos sem <em>data leakage</em> regras lexicais (<code>VADER</code>), modelos esparsos (<code>TF&#8209;IDF</code>), embeddings compactos treinados do zero do paper <strong>DoZero</strong> (<code>ONNX</code> em CPU) e <em>fine-tuning</em> contextual do <strong>BERTimbau</strong>.</p>
       <div class="actions">
-        <a class="btn primary" href="#nlp">Como funciona</a>
+        <a class="btn primary" href="#modelos">Modelos e resultados</a>
+        <a class="btn" href="#atualizacoes">O que foi atualizado</a>
         <a class="btn" href="https://github.com/ronaldandrade/noticias" target="_blank" rel="noopener">Código no GitHub ↗</a>
       </div>
 
       <div class="stats" role="list">
-        <div class="stat" role="listitem"><b>{{ s.corpus.total_fmt }}</b><span>notícias coletadas diariamente ao longo de mais de um ano</span></div>
-        <div class="stat" role="listitem"><b>{{ s.fontes | length }}</b><span>fontes de notícias em português</span></div>
-        <div class="stat" role="listitem"><b>{{ s.dataset_n_fmt }}</b><span>títulos anotados em 3 classes</span></div>
-        <div class="stat" role="listitem"><b>{{ s.gold.kappa }}</b><span>kappa de Cohen contra rótulos humanos (itens com polaridade)</span></div>
+        <div class="stat" role="listitem"><b>{{ s.corpus.total_fmt }}</b><span>notícias coletadas diariamente em {{ s.fontes | length }} fontes em português</span></div>
+        <div class="stat" role="listitem"><b>{{ s.dataset_n_fmt }}</b><span>títulos anotados em 3 classes com corte temporal estrito (κ = {{ s.gold.kappa }})</span></div>
+        <div class="stat" role="listitem"><b>0,674</b><span>melhor F1 macro no teste temporal (<code>BERTimbau</code>, McNemar p = 0,0092)</span></div>
+        <div class="stat" role="listitem"><b>42,1×</b><span>speedup em CPU do <code>DoZero&#8209;1.5M</code> via ONNX fp32 frente ao <code>BERTimbau</code></span></div>
       </div>
     </div>
   </div>
@@ -266,12 +269,13 @@
       <h2 id="t-nlp">O que é NLP, na prática</h2>
       <p class="lead">Processamento de Linguagem Natural é o conjunto de técnicas que transforma texto em algo que um modelo consegue medir, comparar e prever. Aqui, a tarefa é <strong>análise de sentimento</strong>: dado o título de uma notícia, ela é boa, ruim ou indiferente para a economia e o mercado?</p>
 
-      <div class="demo" aria-label="Exemplo do caminho de um título até o rótulo">
+      <div class="demo" aria-label="Exemplo real do caminho de um título pelos três modelos do projeto">
         <div class="row"><span class="lbl">Texto</span><div style="font-weight:500">“CVC desaba 15% após balanço do 1º trimestre”</div></div>
         <div class="row"><span class="lbl">1 · Tokens</span><div class="chips"><span class="chip">cvc</span><span class="chip">desaba</span><span class="chip">15%</span><span class="chip">após</span><span class="chip">balanço</span><span class="chip">1º</span><span class="chip">trimestre</span></div></div>
-        <div class="row"><span class="lbl">2 · Representação</span><div class="vec">[0.0, 0.41, 0.0, 0.73, 0.12, …] &nbsp;→&nbsp; vetor numérico</div></div>
-        <div class="row"><span class="lbl">3 · Modelo</span><div class="vec">P(positivo)=0.04 · P(neutro)=0.11 · P(negativo)=0.85</div></div>
-        <div class="row"><span class="lbl">4 · Rótulo</span><div><span class="tag neg">Negativo</span></div></div>
+        <div class="row"><span class="lbl">2 · TF-IDF</span><div class="vec">(1,2)-gramas esparsos (3.000 termos, escala sublinear) → sem contexto bidirecional</div></div>
+        <div class="row"><span class="lbl">3 · DoZero-7.5M</span><div class="vec">embedding denso 256-D normalizado em L2 via ONNX fp32 (mean pooling mascarado, Eq. 3)</div></div>
+        <div class="row"><span class="lbl">4 · BERTimbau FT</span><div class="vec">atenção contextual (camadas 6–11 ajustadas) → P(negativo)=0,90 · P(neutro)=0,07 · P(positivo)=0,03</div></div>
+        <div class="row"><span class="lbl">5 · Rótulo</span><div><span class="tag neg">Negativo</span> <span class="mono" style="color:var(--muted);margin-left:8px">(o léxico VADER marcou Neutro = 0,00 por não conter “desaba”)</span></div></div>
       </div>
 
       <div class="grid g3 classes" style="margin-top:28px">
@@ -389,19 +393,51 @@
     </div>
   </section>
 
-  <!-- ═══ MODELOS ═══ -->
+  <!-- ═══ ARQUITETURA E UTILIZAÇÃO DOS MODELOS ═══ -->
   <section id="modelos" aria-labelledby="t-modelos">
     <div class="wrap">
-      <p class="eyebrow">04 · Avaliação</p>
-      <h2 id="t-modelos">Modelos comparados sem vazamento de dados</h2>
-      <p class="lead">Quanto um modelo mais sofisticado melhora sobre um baseline barato — e quando ele perde por falta de dados? Avaliamos seis abordagens sob o mesmo protocolo estatístico, com intervalo de confiança de 95% via bootstrap (<code>B = 1.000</code>) e teste de significância de McNemar.</p>
+      <p class="eyebrow">04 · Modelos utilizados</p>
+      <h2 id="t-modelos">Como utilizamos VADER, TF-IDF, DoZero e BERTimbau</h2>
+      <p class="lead">Para separar ganho real de complexidade desnecessária, implementamos em <code>src/noticias_nlp/</code> quatro famílias de classificadores cobrindo todo o espectro de custo computacional — de regras lexicais instantâneas até <em>fine-tuning</em> de transformers, passando por vetores esparsos e pelos novos <em>embeddings</em> compactos em português do paper <strong>DoZero</strong>.</p>
 
-      <div class="grid g4 models" style="margin-top:32px">
-        <div class="card"><span class="status on">em produção</span><h3>Léxico + VADER</h3><p>Dicionário financeiro em português somado ao analisador por regras VADER (<code>|score| &gt; 0,05</code>). Sem treino, roda durante a coleta.</p></div>
-        <div class="card"><span class="status">avaliado · linear</span><h3>TF-IDF + Linear / LogReg</h3><p>Unigramas e bigramas com escala sublinear e regularização escolhida apenas na validação temporal. Rápido e interpretável.</p></div>
-        <div class="card"><span class="status">avaliado · ONNX CPU</span><h3>DoZero-Embed-PT</h3><p>Embeddings densos compactos nativos em PT-BR (<code>1.5M</code> e <code>7.5M</code>, ONNX fp32 congelado) com classificador linear regularizado.</p></div>
-        <div class="card"><span class="status win">vencedor · 3 classes</span><h3>BERTimbau (fine-tuning)</h3><p><code>110M</code> parâmetros (camadas <code>6–11</code> ajustadas, perda balanceada por classe e seleção de época na validação temporal).</p></div>
+      <div class="grid g2 models" style="margin-top:32px">
+        <div class="card">
+          <span class="status on">1 · em produção no scraper</span>
+          <h3>Léxico financeiro + VADER</h3>
+          <p>Executado em tempo real durante a coleta diária (<code>app/services/sentimento_service.py</code>). Combina o score composto do <code>vaderSentiment</code> (peso <code>0,6</code>) com um dicionário financeiro em português de pesos manuais entre <code>-3,5</code> e <code>+2,5</code> (peso <code>0,4</code>), rotulando <code>score &gt; +0,05</code> como <em>Positivo</em> e <code>&lt; -0,05</code> como <em>Negativo</em>. Não exige treino nem dependências de ML no servidor web.</p>
+        </div>
+
+        <div class="card">
+          <span class="status">2 · representação esparsa</span>
+          <h3>TF-IDF + LinearSVC e Regressão Logística</h3>
+          <p>Implementado em <code>noticias_nlp/models/baselines.py</code> com <code>sklearn.pipeline.Pipeline</code> para ajustar o vocabulário <strong>estritamente dentro do treino</strong> de cada divisão. Comparamos o baseline clássico do Capítulo 7 (<code>max_features=1000</code> + <code>LinearSVC</code> balanceado) com a versão estendida de unigramas e bigramas (<code>ngram_range=(1,2)</code>, <code>max_features=3000</code>, <code>sublinear_tf=True</code>) acoplada a <code>LogisticRegression</code> (<code>class_weight='balanced'</code>) com busca de <code>C</code> otimizando <strong>F1 macro</strong> na validação temporal.</p>
+        </div>
+
+        <div class="card">
+          <span class="status">3 · paper arXiv:2612.13444v1 · ONNX</span>
+          <h3>DoZero-Embed-PT (<code>1.5M</code> e <code>7.5M</code>) + LogRegCV</h3>
+          <p>Baseado no artigo <em>DoZero: Tiny Portuguese Embedding Models Trained from Scratch</em> (<strong>Tardelli Ronan Coelho Stekel</strong>, IFSP, dez. 2026, <a href="https://arxiv.org/abs/2612.13444" target="_blank" rel="noopener">arXiv:2612.13444v1 ↗</a>). Em <code>noticias_nlp/features/dozero.py</code>, carregamos os checkpoints oficiais <code>DoZero-Embed-PT-1.5M</code> (<code>128</code>-D, <code>6,1 MB</code>) e <code>7.5M</code> (<code>256</code>-D, <code>29,3 MB</code>) na visão <em>single-vector</em> via <strong>ONNX Runtime fp32 em CPU</strong> (pesos congelados, sem PyTorch), aplicando <em>mean pooling</em> mascarado + normalização unitária <code>L2</code> (<strong>Eq. 3 do paper</strong>) e treinando <code>LogisticRegression</code> regularizada (<code>LogRegCV</code>).</p>
+        </div>
+
+        <div class="card">
+          <span class="status win">4 · fine-tuning · vencedor 3 classes</span>
+          <h3>BERTimbau (<code>bert-base-portuguese-cased</code>)</h3>
+          <p>Implementado em <code>noticias_nlp/models/bertimbau.py</code> sobre o transformer bidirecional de <code>12</code> camadas e <code>110M</code> parâmetros da Neuralmind. Para conter <em>overfitting</em> e viabilizar treino reprodutível em CPU (<code>max_length=48</code>), <strong>congelamos os embeddings e as camadas inferiores <code>0–5</code></strong> e ajustamos as <strong>camadas superiores <code>6–11</code> + cabeça linear</strong> (<code>~42,5M</code> parâmetros treináveis) com <code>AdamW</code> (<code>lr = 3×10⁻⁵</code>, <em>warmup</em> linear de <code>10%</code>), <code>CrossEntropyLoss</code> ponderada por classe e seleção de época exclusivamente no split temporal <code>val</code>.</p>
+        </div>
       </div>
+
+      <div class="note" style="margin-top:24px">
+        <p><strong>Por que testar o paper DoZero (Stekel, 2026)?</strong> O estudo <a href="https://arxiv.org/abs/2612.13444" target="_blank" rel="noopener"><em>DoZero: Tiny Portuguese Embedding Models Trained from Scratch</em> (arXiv:2612.13444v1)</a> mostrou que encoders <em>Mixture-of-Experts</em> minúsculos (arquitetura <code>MoEdernBERT</code> com embeddings de entrada fatorados e tokenizador Unigram de <code>16k</code> tokens para português), treinados <strong>totalmente do zero</strong> por destilação em dois estágios do professor <code>Qwen3-Embedding-8B</code> (alinhamento vetorial + destilação relacional por divergência KL + perda contrastiva MNRL) e treino conjunto <em>dual-view</em> (vetor único + <em>late interaction</em> ColBERT/MaxSim) sobre <code>600k</code> passagens PT-BR descontaminadas, lideram o benchmark MTEB-BR abaixo de <code>97M</code> parâmetros (<a href="https://github.com/tardellirs/dozero-embed" target="_blank" rel="noopener">repositório oficial ↗</a>). Aqui testamos se esses <em>embeddings</em> congelados em CPU superam <code>TF-IDF</code> e quão perto chegam do <em>fine-tuning</em> completo de <code>110M</code> parâmetros em domínio financeiro.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ AVALIAÇÃO EXPERIMENTAL ═══ -->
+  <section id="avaliacao" aria-labelledby="t-avaliacao">
+    <div class="wrap">
+      <p class="eyebrow">05 · Avaliação experimental</p>
+      <h2 id="t-avaliacao">Resultados comparados sem vazamento de dados</h2>
+      <p class="lead">Quanto um modelo mais sofisticado melhora sobre um baseline barato — e quando ele perde por falta de dados? Avaliamos as seis configurações sob o mesmo protocolo estatístico, com intervalo de confiança de 95% via bootstrap (<code>B = 1.000</code>) e teste de significância de McNemar.</p>
 
       {% if s.avaliacao and s.avaliacao.rotulos_3classes %}
       {% set r3 = s.avaliacao.rotulos_3classes %}
@@ -609,14 +645,39 @@
     </div>
   </section>
 
-  <!-- ═══ STACK ═══ -->
-  <section id="stack" aria-labelledby="t-stack">
+  <!-- ═══ ATUALIZAÇÕES E REPRODUTIBILIDADE ═══ -->
+  <section id="atualizacoes" aria-labelledby="t-stack">
     <div class="wrap">
-      <p class="eyebrow">05 · Reprodutibilidade</p>
-      <h2 id="t-stack">Código aberto e reproduzível</h2>
-      <p class="sub">Os rótulos são publicados com <code>id</code>, <code>url</code>, fonte, data e classe. O texto dos artigos não é redistribuído, por respeito aos direitos dos veículos. A amostra é regenerada por script com semente fixa.</p>
-      <div class="stack-chips"><span>Python</span><span>Flask</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>pandas</span><span>scikit-learn</span><span>SciPy (Bootstrap &amp; McNemar)</span><span>VADER</span><span>ONNX Runtime (DoZero-Embed-PT)</span><span>PyTorch &amp; Transformers (BERTimbau)</span><span>pytest</span></div>
-      <div class="actions"><a class="btn primary" href="https://github.com/ronaldandrade/noticias" target="_blank" rel="noopener">Ver repositório ↗</a><a class="btn" href="/noticias">Explorar a base coletada</a></div>
+      <p class="eyebrow">06 · Evolução e reprodutibilidade</p>
+      <h2 id="t-stack">Atualizações feitas no projeto e código aberto</h2>
+      <p class="lead">O repositório evoluiu de um scraper acoplado a um baseline binário inicial para uma plataforma modular de coleta e benchmark estatístico em português, mantendo o deploy web enxuto e os experimentos 100% reprodutíveis.</p>
+
+      <div class="grid g2" style="margin-top:28px">
+        <div class="card">
+          <span class="n">Atualização 01 · Arquitetura modular</span>
+          <h3>Separação entre app web e pacote <code>noticias_nlp</code></h3>
+          <p>O serviço Flask em produção (<code>app/</code> e <code>requirements.txt</code>) ficou enxuto para o deploy, enquanto os pipelines de limpeza, extração ONNX (<code>DoZeroOnnxEncoder</code>), modelos (<code>TF-IDF</code>, <code>VADER</code>, <code>BertimbauClassifier</code>) e métricas foram isolados em <code>src/noticias_nlp/</code> com extras opcionais (<code>pip install -e ".[dev,ml,onnx]"</code>).</p>
+        </div>
+        <div class="card">
+          <span class="n">Atualização 02 · Formulação de dados</span>
+          <h3>De 200 rótulos binários a 1.199 títulos em 3 classes</h3>
+          <p>O experimento controlado no dataset do Cap. 7 (<code>noticias.csv</code>, <code>200</code> rotuladas + <code>645</code> triadas por divergência de <em>Active Learning</em>) provou que a ausência da classe <em>Neutro</em> impedia ganhos com modelos maiores. Isso motivou o dataset <code>data/labels/rotulos.csv</code> com guia explícito e corte temporal (<code>839</code> treino · <code>120</code> val · <code>240</code> teste).</p>
+        </div>
+        <div class="card">
+          <span class="n">Atualização 03 · Novos modelos em PT-BR</span>
+          <h3>Integração de TF-IDF (1,2)-gram, DoZero ONNX e BERTimbau</h3>
+          <p>Saímos do status <em>em desenvolvimento</em> para a implementação completa e comparável de <code>TF-IDF + Regressão Logística</code>, dos <em>embeddings</em> compactos do paper <strong>DoZero</strong> (Stekel, 2026, <code>1.5M</code> e <code>7.5M</code> via ONNX Runtime em CPU) e do <em>fine-tuning</em> parcial do <code>BERTimbau</code> (camadas <code>6–11</code> com perda balanceada).</p>
+        </div>
+        <div class="card">
+          <span class="n">Atualização 04 · Rigor estatístico auditável</span>
+          <h3>Bootstrap, McNemar e métricas versionadas em JSON</h3>
+          <p>O script <code>scripts/run_benchmark.py</code> gera <code>data/benchmarks/avaliacao_modelos.json</code> (lido diretamente por esta página, sem redistribuir o texto protegido dos veículos), acompanhado de suíte automatizada no <code>pytest</code> cobrindo splits sem <em>leakage</em>, <em>pooling</em> <code>L2</code>, IC 95% e McNemar.</p>
+        </div>
+      </div>
+
+      <h3 class="k">Stack tecnológica</h3>
+      <div class="stack-chips"><span>Python</span><span>Flask</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>pandas</span><span>scikit-learn (TF-IDF &amp; LogReg)</span><span>SciPy (Bootstrap &amp; McNemar)</span><span>VADER</span><span>ONNX Runtime (DoZero-Embed-PT)</span><span>PyTorch &amp; Transformers (BERTimbau)</span><span>pytest</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/ronaldandrade/noticias" target="_blank" rel="noopener">Ver repositório ↗</a><a class="btn" href="/noticias">Explorar a base coletada</a><a class="btn" href="https://arxiv.org/abs/2612.13444" target="_blank" rel="noopener">Paper DoZero (arXiv) ↗</a></div>
     </div>
   </section>
 

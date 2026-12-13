@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Monitor Financeiro BR</title>
+<title>NLP Classifier · Painel de Notícias</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -557,10 +557,12 @@
 <div class="topbar">
   <div class="topbar-logo">
     <div class="topbar-logo-dot"></div>
-    Monitor Financeiro BR
+    NLP Classifier · Base Coletada
   </div>
   <div class="topbar-sep"></div>
   <div class="topbar-user">
+    <a href="/#modelos" class="topbar-btn">Modelos (TF-IDF · DoZero · BERTimbau)</a>
+    <a href="/#avaliacao" class="topbar-btn accent">Ver benchmark →</a>
   </div>
 </div>
 
@@ -585,34 +587,34 @@
 
     <div class="sidebar-section">
       <div class="sidebar-label">Categorias</div>
-      <a href="/" class="sidebar-link {% if not categoria_ativa %}active{% endif %}">
+      <a href="/noticias" class="sidebar-link {% if not categoria_ativa %}active{% endif %}">
         <span class="icon">📰</span> Todas
       </a>
-      <a href="/?categoria=mercado_financeiro" class="sidebar-link {% if categoria_ativa == 'mercado_financeiro' %}active{% endif %}">
+      <a href="/noticias?categoria=mercado_financeiro" class="sidebar-link {% if categoria_ativa == 'mercado_financeiro' %}active{% endif %}">
         <span class="icon">📈</span> Mercado Financeiro
       </a>
-      <a href="/?categoria=economia_geral" class="sidebar-link {% if categoria_ativa == 'economia_geral' %}active{% endif %}">
+      <a href="/noticias?categoria=economia_geral" class="sidebar-link {% if categoria_ativa == 'economia_geral' %}active{% endif %}">
         <span class="icon">💹</span> Economia Geral
       </a>
-      <a href="/?categoria=política" class="sidebar-link {% if categoria_ativa == 'política' %}active{% endif %}">
+      <a href="/noticias?categoria=política" class="sidebar-link {% if categoria_ativa == 'política' %}active{% endif %}">
         <span class="icon">🏛</span> Política
       </a>
-      <a href="/?categoria=internacional" class="sidebar-link {% if categoria_ativa == 'internacional' %}active{% endif %}">
+      <a href="/noticias?categoria=internacional" class="sidebar-link {% if categoria_ativa == 'internacional' %}active{% endif %}">
         <span class="icon">🌐</span> Internacional
       </a>
-      <a href="/?categoria=tecnologia" class="sidebar-link {% if categoria_ativa == 'tecnologia' %}active{% endif %}">
+      <a href="/noticias?categoria=tecnologia" class="sidebar-link {% if categoria_ativa == 'tecnologia' %}active{% endif %}">
         <span class="icon">💻</span> Tecnologia
       </a>
-      <a href="/?categoria=energia" class="sidebar-link {% if categoria_ativa == 'energia' %}active{% endif %}">
+      <a href="/noticias?categoria=energia" class="sidebar-link {% if categoria_ativa == 'energia' %}active{% endif %}">
         <span class="icon">⚡</span> Energia
       </a>
-      <a href="/?categoria=agronegócio" class="sidebar-link {% if categoria_ativa == 'agronegócio' %}active{% endif %}">
+      <a href="/noticias?categoria=agronegócio" class="sidebar-link {% if categoria_ativa == 'agronegócio' %}active{% endif %}">
         <span class="icon">🌾</span> Agronegócio
       </a>
-      <a href="/?categoria=saúde" class="sidebar-link {% if categoria_ativa == 'saúde' %}active{% endif %}">
+      <a href="/noticias?categoria=saúde" class="sidebar-link {% if categoria_ativa == 'saúde' %}active{% endif %}">
         <span class="icon">🏥</span> Saúde
       </a>
-      <a href="/?categoria=entretenimento" class="sidebar-link {% if categoria_ativa == 'entretenimento' %}active{% endif %}">
+      <a href="/noticias?categoria=entretenimento" class="sidebar-link {% if categoria_ativa == 'entretenimento' %}active{% endif %}">
         <span class="icon">🎬</span> Entretenimento
       </a>
     </div>
@@ -632,7 +634,7 @@
             Painel de Notícias
           {% endif %}
         </div>
-        <div class="page-sub">sentimento · notícias financeiras BR</div>
+        <div class="page-sub">score ao vivo na coleta: Léxico + VADER · benchmark supervisionado (TF-IDF, DoZero ONNX e BERTimbau) em <a href="/#modelos" style="color:var(--accent-lt);text-decoration:none">/#modelos</a></div>
       </div>
 
       <!-- Stats strip -->
